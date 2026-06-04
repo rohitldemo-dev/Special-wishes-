@@ -1,0 +1,1488 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Birthday — A Romantic Celebration</title>
+
+<!-- Google Fonts: Cormorant Garamond (display), Crimson Pro (body), DM Sans (UI) -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Crimson+Pro:ital,wght@0,300;0,400;1,300;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+
+<style>
+/* ============================================================
+   CUSTOM PROPERTIES — edit colors and timing here
+   ============================================================ */
+:root {
+  --choc-deep:    #1a0a00;
+  --choc-dark:    #2e1200;
+  --choc-mid:     #4a1f00;
+  --choc-warm:    #6b3010;
+  --cream:        #fdf6ec;
+  --cream-warm:   #f5e8d0;
+  --gold:         #c9963b;
+  --gold-light:   #e8c87a;
+  --gold-pale:    #f7e9c0;
+  --pink-blush:   #c97078;
+  --pink-pale:    #f0c8cc;
+  --glass-bg:     rgba(253,246,236,0.07);
+  --glass-border: rgba(201,150,59,0.22);
+  --shadow-warm:  0 8px 40px rgba(26,10,0,0.55);
+  --shadow-glow:  0 0 60px rgba(201,150,59,0.18);
+  --font-display: 'Cormorant Garamond', Georgia, serif;
+  --font-body:    'Crimson Pro', Georgia, serif;
+  --font-ui:      'DM Sans', sans-serif;
+  --ease-silk:    cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+
+/* ============================================================
+   RESET & BASE
+   ============================================================ */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+html {
+  scroll-behavior: smooth;
+  font-size: 16px;
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: var(--choc-deep); }
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, var(--gold) 0%, var(--choc-warm) 100%);
+  border-radius: 3px;
+}
+::-webkit-scrollbar-thumb:hover { background: var(--gold-light); }
+
+body {
+  background: var(--choc-deep);
+  color: var(--cream);
+  font-family: var(--font-body);
+  font-size: 1.1rem;
+  line-height: 1.75;
+  overflow-x: hidden;
+  cursor: default;
+}
+
+/* ============================================================
+   ANIMATED BACKGROUND GRADIENT
+   ============================================================ */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background:
+    radial-gradient(ellipse 80% 60% at 20% 20%, rgba(74,31,0,0.55) 0%, transparent 60%),
+    radial-gradient(ellipse 60% 80% at 80% 80%, rgba(42,15,0,0.65) 0%, transparent 55%),
+    radial-gradient(ellipse 50% 50% at 50% 50%, rgba(201,150,59,0.06) 0%, transparent 70%);
+  animation: bgShift 18s ease-in-out infinite alternate;
+  pointer-events: none;
+  z-index: 0;
+}
+
+@keyframes bgShift {
+  0%   { opacity: 1; transform: scale(1); }
+  50%  { opacity: 0.85; transform: scale(1.04) rotate(1deg); }
+  100% { opacity: 1; transform: scale(1.02) rotate(-0.5deg); }
+}
+
+/* ============================================================
+   PARTICLES / SPARKLES CANVAS (JS injects these)
+   ============================================================ */
+#sparkle-canvas {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 1;
+}
+
+/* ============================================================
+   FLOATING HEARTS — minimal and elegant (4 total)
+   ============================================================ */
+.floating-hearts {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 2;
+  overflow: hidden;
+}
+
+.heart {
+  position: absolute;
+  bottom: -60px;
+  opacity: 0;
+  animation: floatHeart linear infinite;
+}
+
+.heart svg { display: block; }
+
+.heart:nth-child(1) { left: 8%;  width: 18px; animation-duration: 14s; animation-delay: 0s;    }
+.heart:nth-child(2) { left: 82%; width: 13px; animation-duration: 18s; animation-delay: 4s;    }
+.heart:nth-child(3) { left: 44%; width: 20px; animation-duration: 22s; animation-delay: 9s;    }
+.heart:nth-child(4) { left: 65%; width: 11px; animation-duration: 16s; animation-delay: 14s;   }
+
+@keyframes floatHeart {
+  0%   { transform: translateY(0) translateX(0) rotate(0deg);   opacity: 0; }
+  8%   { opacity: 0.55; }
+  50%  { transform: translateY(-50vh) translateX(18px) rotate(12deg); opacity: 0.3; }
+  90%  { opacity: 0.1; }
+  100% { transform: translateY(-105vh) translateX(-8px) rotate(-5deg); opacity: 0; }
+}
+
+/* ============================================================
+   CHOCOLATE DRIP — decorative separator
+   ============================================================ */
+.choc-drip {
+  position: relative;
+  width: 100%;
+  overflow: hidden;
+  line-height: 0;
+  margin: 0;
+}
+
+.choc-drip svg {
+  display: block;
+  width: 100%;
+}
+
+/* ============================================================
+   SECTION WRAPPER
+   ============================================================ */
+section {
+  position: relative;
+  z-index: 10;
+}
+
+.container {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 0 clamp(1.25rem, 5vw, 3rem);
+}
+
+/* ============================================================
+   REVEAL ANIMATION (scroll-triggered via IntersectionObserver)
+   ============================================================ */
+.reveal {
+  opacity: 0;
+  transform: translateY(36px);
+  transition: opacity 0.9s var(--ease-silk), transform 0.9s var(--ease-silk);
+}
+.reveal.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+.reveal-delay-1 { transition-delay: 0.15s; }
+.reveal-delay-2 { transition-delay: 0.3s; }
+.reveal-delay-3 { transition-delay: 0.45s; }
+.reveal-delay-4 { transition-delay: 0.6s; }
+
+/* ============================================================
+   SECTION HEADINGS — shared style
+   ============================================================ */
+.section-label {
+  font-family: var(--font-ui);
+  font-size: 0.72rem;
+  font-weight: 400;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+  color: var(--gold);
+  display: block;
+  margin-bottom: 0.8rem;
+}
+
+.section-title {
+  font-family: var(--font-display);
+  font-size: clamp(2.2rem, 5vw, 3.6rem);
+  font-weight: 300;
+  line-height: 1.2;
+  color: var(--cream);
+}
+
+.section-title em {
+  font-style: italic;
+  color: var(--gold-light);
+}
+
+.gold-rule {
+  width: 60px;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--gold), transparent);
+  margin: 1.6rem auto;
+}
+
+/* ============================================================
+   NAV BAR
+   ============================================================ */
+nav {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 1.1rem clamp(1.25rem, 5vw, 3rem);
+  background: rgba(26,10,0,0.82);
+  backdrop-filter: blur(16px);
+  border-bottom: 0.5px solid rgba(201,150,59,0.15);
+  transition: padding 0.4s var(--ease-silk);
+}
+
+nav.scrolled { padding: 0.7rem clamp(1.25rem, 5vw, 3rem); }
+
+.nav-logo {
+  font-family: var(--font-display);
+  font-size: 1.35rem;
+  font-weight: 300;
+  font-style: italic;
+  color: var(--gold-light);
+  letter-spacing: 0.04em;
+}
+
+.nav-links {
+  display: flex;
+  gap: 2rem;
+  list-style: none;
+}
+
+@media (max-width: 600px) { .nav-links { display: none; } }
+
+.nav-links a {
+  font-family: var(--font-ui);
+  font-size: 0.78rem;
+  font-weight: 400;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: rgba(253,246,236,0.6);
+  text-decoration: none;
+  transition: color 0.3s;
+}
+.nav-links a:hover { color: var(--gold-light); }
+
+/* Music button UI (decorative) */
+.music-btn {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  background: transparent;
+  border: 0.5px solid var(--glass-border);
+  border-radius: 999px;
+  padding: 0.45rem 1rem;
+  color: var(--gold);
+  font-family: var(--font-ui);
+  font-size: 0.73rem;
+  letter-spacing: 0.1em;
+  cursor: pointer;
+  transition: background 0.3s, color 0.3s;
+}
+.music-btn:hover { background: rgba(201,150,59,0.1); color: var(--gold-light); }
+.music-btn .bars {
+  display: flex;
+  align-items: flex-end;
+  gap: 2px;
+  height: 14px;
+}
+.music-btn .bar {
+  width: 3px;
+  background: var(--gold);
+  border-radius: 2px;
+  animation: barDance 0.9s ease-in-out infinite alternate;
+}
+.music-btn .bar:nth-child(1) { height: 6px; animation-delay: 0s; }
+.music-btn .bar:nth-child(2) { height: 12px; animation-delay: 0.2s; }
+.music-btn .bar:nth-child(3) { height: 8px; animation-delay: 0.1s; }
+.music-btn .bar:nth-child(4) { height: 14px; animation-delay: 0.3s; }
+.music-btn.paused .bar { animation-play-state: paused; }
+
+@keyframes barDance {
+  from { transform: scaleY(0.4); }
+  to   { transform: scaleY(1); }
+}
+
+/* ============================================================
+   HERO SECTION
+   ============================================================ */
+#hero {
+  min-height: 100svh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 7rem 1.5rem 5rem;
+  position: relative;
+}
+
+/* Radial spotlight behind hero text */
+#hero::after {
+  content: '';
+  position: absolute;
+  top: 50%; left: 50%;
+  transform: translate(-50%, -50%);
+  width: min(700px, 90vw);
+  height: min(700px, 90vw);
+  background: radial-gradient(ellipse, rgba(201,150,59,0.1) 0%, transparent 65%);
+  pointer-events: none;
+  animation: pulseGlow 6s ease-in-out infinite alternate;
+}
+
+@keyframes pulseGlow {
+  from { transform: translate(-50%, -50%) scale(0.9); opacity: 0.7; }
+  to   { transform: translate(-50%, -50%) scale(1.1); opacity: 1; }
+}
+
+.hero-inner { position: relative; z-index: 5; }
+
+/* Animated gold shimmer text */
+.hero-sub {
+  font-family: var(--font-ui);
+  font-size: 0.72rem;
+  letter-spacing: 0.38em;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-bottom: 1.5rem;
+  opacity: 0;
+  animation: fadeSlideDown 1s var(--ease-silk) 0.3s forwards;
+}
+
+@keyframes fadeSlideDown {
+  from { opacity: 0; transform: translateY(-16px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+.hero-title {
+  font-family: var(--font-display);
+  font-size: clamp(3.6rem, 10vw, 8.5rem);
+  font-weight: 300;
+  line-height: 1.05;
+  color: var(--cream);
+  position: relative;
+  opacity: 0;
+  animation: fadeSlideUp 1.2s var(--ease-silk) 0.5s forwards;
+}
+
+/* Gold glowing shimmer on main title */
+.hero-title span {
+  background: linear-gradient(
+    135deg,
+    var(--cream-warm) 0%,
+    var(--gold-light) 30%,
+    var(--cream) 50%,
+    var(--gold) 70%,
+    var(--gold-light) 100%
+  );
+  background-size: 300% auto;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  animation: shimmer 5s linear infinite;
+  display: inline-block;
+}
+
+@keyframes shimmer {
+  0%   { background-position: 0% center; }
+  100% { background-position: 300% center; }
+}
+
+@keyframes fadeSlideUp {
+  from { opacity: 0; transform: translateY(28px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* Name (editable placeholder) */
+.hero-name {
+  font-family: var(--font-display);
+  font-size: clamp(2rem, 6vw, 5rem);
+  font-weight: 300;
+  font-style: italic;
+  color: var(--gold-light);
+  display: block;
+  margin-top: 0.3rem;
+  letter-spacing: 0.04em;
+  opacity: 0;
+  animation: fadeSlideUp 1.2s var(--ease-silk) 0.8s forwards;
+}
+
+/* Typing cursor effect on name */
+.hero-name::after {
+  content: '|';
+  animation: blink 1s step-end infinite;
+  color: var(--gold);
+  margin-left: 3px;
+}
+
+@keyframes blink {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0; }
+}
+
+.hero-quote {
+  margin-top: 2rem;
+  font-size: clamp(1rem, 2.5vw, 1.25rem);
+  font-weight: 300;
+  font-style: italic;
+  color: rgba(253,246,236,0.7);
+  max-width: 520px;
+  margin-left: auto;
+  margin-right: auto;
+  line-height: 1.8;
+  opacity: 0;
+  animation: fadeSlideUp 1.2s var(--ease-silk) 1.1s forwards;
+}
+
+.hero-cta-wrap {
+  margin-top: 3rem;
+  opacity: 0;
+  animation: fadeSlideUp 1.2s var(--ease-silk) 1.4s forwards;
+  display: flex;
+  gap: 1rem;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+/* Primary CTA */
+.btn-primary {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  background: linear-gradient(135deg, var(--gold) 0%, var(--choc-warm) 100%);
+  color: var(--cream);
+  font-family: var(--font-ui);
+  font-size: 0.8rem;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  padding: 0.85rem 2.2rem;
+  border: none;
+  border-radius: 999px;
+  cursor: pointer;
+  text-decoration: none;
+  transition: transform 0.3s var(--ease-silk), box-shadow 0.3s;
+  box-shadow: 0 4px 24px rgba(201,150,59,0.35);
+  position: relative;
+  overflow: hidden;
+}
+.btn-primary::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, rgba(255,255,255,0.15), transparent);
+  opacity: 0;
+  transition: opacity 0.3s;
+}
+.btn-primary:hover { transform: translateY(-2px); box-shadow: 0 8px 36px rgba(201,150,59,0.5); }
+.btn-primary:hover::before { opacity: 1; }
+.btn-primary:active { transform: translateY(0); }
+
+/* Secondary outline CTA */
+.btn-outline {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  background: transparent;
+  color: var(--gold-light);
+  font-family: var(--font-ui);
+  font-size: 0.8rem;
+  font-weight: 400;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  padding: 0.85rem 2.2rem;
+  border: 0.5px solid var(--glass-border);
+  border-radius: 999px;
+  cursor: pointer;
+  text-decoration: none;
+  transition: background 0.3s, color 0.3s, border-color 0.3s;
+}
+.btn-outline:hover {
+  background: rgba(201,150,59,0.1);
+  color: var(--cream);
+  border-color: var(--gold);
+}
+
+/* Scroll indicator */
+.scroll-hint {
+  position: absolute;
+  bottom: 2.5rem; left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.5rem;
+  opacity: 0;
+  animation: fadeSlideUp 1s var(--ease-silk) 2s forwards;
+  z-index: 5;
+}
+
+.scroll-hint span {
+  font-family: var(--font-ui);
+  font-size: 0.65rem;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  color: rgba(253,246,236,0.35);
+}
+
+.scroll-line {
+  width: 1px;
+  height: 40px;
+  background: linear-gradient(180deg, rgba(201,150,59,0.6), transparent);
+  animation: scrollPulse 2s ease-in-out infinite;
+}
+
+@keyframes scrollPulse {
+  0%,100% { transform: scaleY(1); opacity: 0.6; }
+  50%      { transform: scaleY(1.4); opacity: 1; }
+}
+
+/* ============================================================
+   BIRTHDAY MESSAGE SECTION
+   ============================================================ */
+#message {
+  padding: clamp(4rem, 10vw, 8rem) 0;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+
+#message::before {
+  content: '';
+  position: absolute;
+  left: -200px; top: 50%;
+  transform: translateY(-50%);
+  width: 500px; height: 500px;
+  background: radial-gradient(ellipse, rgba(74,31,0,0.4) 0%, transparent 70%);
+  pointer-events: none;
+}
+
+.message-body {
+  max-width: 700px;
+  margin: 2rem auto 0;
+  font-size: clamp(1.05rem, 2.2vw, 1.22rem);
+  font-weight: 300;
+  font-style: italic;
+  color: rgba(253,246,236,0.82);
+  line-height: 1.9;
+}
+
+/* Glowing quote marks */
+.quote-mark {
+  font-family: var(--font-display);
+  font-size: 5rem;
+  line-height: 0;
+  vertical-align: -1.5rem;
+  color: var(--gold);
+  opacity: 0.35;
+  user-select: none;
+}
+
+/* ============================================================
+   CHOCOLATE GALLERY SECTION
+   ============================================================ */
+#chocolate {
+  padding: clamp(4rem, 10vw, 8rem) 0;
+  position: relative;
+}
+
+.choc-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 1.5rem;
+  margin-top: 3rem;
+}
+
+/* Glassmorphism card */
+.choc-card {
+  background: var(--glass-bg);
+  border: 0.5px solid var(--glass-border);
+  border-radius: 20px;
+  padding: 2.2rem 1.8rem;
+  text-align: center;
+  backdrop-filter: blur(12px);
+  transition: transform 0.4s var(--ease-silk), box-shadow 0.4s, border-color 0.4s;
+  position: relative;
+  overflow: hidden;
+  cursor: default;
+}
+
+.choc-card::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(201,150,59,0.5), transparent);
+  pointer-events: none;
+}
+
+.choc-card:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 24px 60px rgba(26,10,0,0.6), 0 0 40px rgba(201,150,59,0.12);
+  border-color: rgba(201,150,59,0.4);
+}
+
+/* Chocolate illustration using CSS shapes */
+.choc-illustration {
+  width: 80px;
+  height: 80px;
+  margin: 0 auto 1.5rem;
+  position: relative;
+}
+
+/* Cake illustration — layered circles + rectangles */
+.cake-wrap {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 3px;
+}
+
+.cake-flame {
+  width: 10px;
+  height: 22px;
+  background: linear-gradient(180deg, #fff4a0, #f97316, #b91c1c);
+  border-radius: 50% 50% 30% 30%;
+  margin-bottom: 2px;
+  animation: flicker 1.5s ease-in-out infinite alternate;
+  position: relative;
+}
+
+.cake-flame::after {
+  content: '';
+  position: absolute;
+  top: 3px; left: 50%;
+  transform: translateX(-50%);
+  width: 4px; height: 10px;
+  background: rgba(255,255,200,0.6);
+  border-radius: 50% 50% 30% 30%;
+}
+
+@keyframes flicker {
+  0%   { transform: scaleX(1) rotate(-1deg);   }
+  40%  { transform: scaleX(1.15) rotate(2deg); }
+  70%  { transform: scaleX(0.9) rotate(-3deg); }
+  100% { transform: scaleX(1.05) rotate(1deg); }
+}
+
+.cake-candle {
+  width: 8px;
+  height: 24px;
+  background: linear-gradient(180deg, var(--gold-light), var(--choc-warm));
+  border-radius: 2px 2px 0 0;
+}
+
+.cake-tier {
+  border-radius: 6px 6px 4px 4px;
+  background: linear-gradient(180deg, var(--choc-warm), var(--choc-dark));
+  position: relative;
+}
+
+.cake-tier::after {
+  content: '';
+  position: absolute;
+  top: -5px; left: 0; right: 0;
+  height: 8px;
+  background: linear-gradient(180deg, var(--cream-warm), var(--gold-pale));
+  border-radius: 50% 50% 0 0 / 100% 100% 0 0;
+}
+
+.cake-tier-1 { width: 70px; height: 28px; }
+.cake-tier-2 { width: 80px; height: 22px; }
+
+/* Truffle illustration */
+.truffle-wrap {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  justify-content: center;
+  align-items: center;
+  padding-top: 10px;
+}
+
+.truffle {
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 35%, var(--choc-warm), var(--choc-deep));
+  box-shadow: inset -2px -2px 4px rgba(0,0,0,0.5), 2px 2px 6px rgba(0,0,0,0.4);
+  animation: truffleShine 3s ease-in-out infinite alternate;
+}
+
+@keyframes truffleShine {
+  from { box-shadow: inset -2px -2px 4px rgba(0,0,0,0.5), 2px 2px 6px rgba(0,0,0,0.4); }
+  to   { box-shadow: inset -2px -2px 4px rgba(0,0,0,0.3), 2px 2px 12px rgba(201,150,59,0.25); }
+}
+
+.truffle-lg { width: 28px; height: 28px; }
+.truffle-sm { width: 20px; height: 20px; background: radial-gradient(circle at 35% 35%, #8b4513, #1a0a00); }
+.truffle-gold { width: 24px; height: 24px; background: radial-gradient(circle at 35% 35%, var(--gold-light), var(--gold)); }
+
+/* Rose illustration */
+.rose-wrap {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-size: 4.5rem;
+  line-height: 1;
+  filter: hue-rotate(0deg) saturate(0.8);
+}
+
+.choc-card-title {
+  font-family: var(--font-display);
+  font-size: 1.55rem;
+  font-weight: 300;
+  font-style: italic;
+  color: var(--gold-light);
+  margin-bottom: 0.7rem;
+}
+
+.choc-card-body {
+  font-size: 0.97rem;
+  font-weight: 300;
+  color: rgba(253,246,236,0.7);
+  line-height: 1.7;
+}
+
+/* ============================================================
+   DRIPPING CHOCOLATE ANIMATION
+   ============================================================ */
+.drip-section {
+  position: relative;
+  height: 60px;
+  overflow: visible;
+  pointer-events: none;
+  z-index: 10;
+}
+
+.drip-svg-anim {
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  width: 100%;
+}
+
+/* ============================================================
+   ROMANTIC WISHES SECTION
+   ============================================================ */
+#wishes {
+  padding: clamp(4rem, 10vw, 8rem) 0;
+  text-align: center;
+}
+
+.wishes-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 1.25rem;
+  margin-top: 3rem;
+  text-align: left;
+}
+
+/* Glassmorphism wish card */
+.wish-card {
+  background: var(--glass-bg);
+  border: 0.5px solid var(--glass-border);
+  border-radius: 16px;
+  padding: 1.8rem 1.6rem;
+  backdrop-filter: blur(10px);
+  position: relative;
+  overflow: hidden;
+  transition: transform 0.4s var(--ease-silk), box-shadow 0.4s;
+}
+
+.wish-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 20px 50px rgba(26,10,0,0.5);
+}
+
+.wish-card::after {
+  content: '';
+  position: absolute;
+  bottom: 0; right: 0;
+  width: 80px; height: 80px;
+  background: radial-gradient(circle, rgba(201,150,59,0.12) 0%, transparent 70%);
+  pointer-events: none;
+}
+
+.wish-number {
+  font-family: var(--font-display);
+  font-size: 3.5rem;
+  font-weight: 300;
+  color: rgba(201,150,59,0.18);
+  line-height: 1;
+  margin-bottom: 0.6rem;
+  user-select: none;
+}
+
+.wish-title {
+  font-family: var(--font-display);
+  font-size: 1.35rem;
+  font-weight: 400;
+  font-style: italic;
+  color: var(--gold-light);
+  margin-bottom: 0.7rem;
+}
+
+.wish-body {
+  font-size: 0.97rem;
+  font-weight: 300;
+  color: rgba(253,246,236,0.7);
+  line-height: 1.75;
+}
+
+/* ============================================================
+   COUNTDOWN / SPECIAL MOMENT
+   ============================================================ */
+#countdown-section {
+  padding: clamp(3rem, 8vw, 6rem) 0;
+  text-align: center;
+}
+
+.countdown-wrap {
+  display: flex;
+  gap: clamp(1rem, 4vw, 2.5rem);
+  justify-content: center;
+  flex-wrap: wrap;
+  margin-top: 2.5rem;
+}
+
+.countdown-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-width: 80px;
+}
+
+.countdown-num {
+  font-family: var(--font-display);
+  font-size: clamp(2.8rem, 7vw, 5rem);
+  font-weight: 300;
+  color: var(--gold-light);
+  line-height: 1;
+  position: relative;
+}
+
+.countdown-num::after {
+  content: '';
+  position: absolute;
+  inset: -8px;
+  border: 0.5px solid rgba(201,150,59,0.2);
+  border-radius: 12px;
+}
+
+.countdown-label {
+  font-family: var(--font-ui);
+  font-size: 0.65rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: rgba(253,246,236,0.4);
+  margin-top: 0.7rem;
+}
+
+.countdown-sep {
+  font-family: var(--font-display);
+  font-size: clamp(2rem, 5vw, 3.5rem);
+  color: var(--gold);
+  opacity: 0.35;
+  align-self: flex-start;
+  padding-top: 0.2rem;
+  animation: sepPulse 1s ease-in-out infinite alternate;
+}
+
+@keyframes sepPulse {
+  from { opacity: 0.2; }
+  to   { opacity: 0.5; }
+}
+
+/* ============================================================
+   FOOTER
+   ============================================================ */
+footer {
+  position: relative;
+  z-index: 10;
+  padding: clamp(3rem, 8vw, 5rem) 0 2rem;
+  text-align: center;
+  border-top: 0.5px solid rgba(201,150,59,0.1);
+}
+
+.footer-logo {
+  font-family: var(--font-display);
+  font-size: 1.8rem;
+  font-weight: 300;
+  font-style: italic;
+  color: var(--gold);
+  margin-bottom: 1rem;
+}
+
+.footer-tagline {
+  font-size: 0.92rem;
+  font-weight: 300;
+  font-style: italic;
+  color: rgba(253,246,236,0.4);
+  margin-bottom: 2rem;
+}
+
+.footer-divider {
+  width: 80px;
+  height: 0.5px;
+  background: linear-gradient(90deg, transparent, var(--gold), transparent);
+  margin: 1.5rem auto;
+}
+
+.footer-credit {
+  font-family: var(--font-ui);
+  font-size: 0.7rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: rgba(253,246,236,0.2);
+}
+
+/* ============================================================
+   RESPONSIVE TWEAKS
+   ============================================================ */
+@media (max-width: 500px) {
+  .choc-grid { grid-template-columns: 1fr; }
+  .wishes-grid { grid-template-columns: 1fr; }
+}
+</style>
+</head>
+
+<body>
+
+<!-- ============================================================
+     SPARKLE CANVAS (JS-rendered)
+     ============================================================ -->
+<canvas id="sparkle-canvas" aria-hidden="true"></canvas>
+
+<!-- ============================================================
+     FLOATING HEARTS (4 only — minimal and classy)
+     ============================================================ -->
+<div class="floating-hearts" aria-hidden="true">
+  <div class="heart">
+    <svg width="100%" viewBox="0 0 20 18" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <path d="M10 16.5C10 16.5 1.5 11 1.5 5.5C1.5 3.02 3.52 1 6 1C7.82 1 9.41 2.05 10 3.5C10.59 2.05 12.18 1 14 1C16.48 1 18.5 3.02 18.5 5.5C18.5 11 10 16.5 10 16.5Z" fill="rgba(201,150,59,0.45)"/>
+    </svg>
+  </div>
+  <div class="heart">
+    <svg width="100%" viewBox="0 0 20 18" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <path d="M10 16.5C10 16.5 1.5 11 1.5 5.5C1.5 3.02 3.52 1 6 1C7.82 1 9.41 2.05 10 3.5C10.59 2.05 12.18 1 14 1C16.48 1 18.5 3.02 18.5 5.5C18.5 11 10 16.5 10 16.5Z" fill="rgba(201,112,120,0.38)"/>
+    </svg>
+  </div>
+  <div class="heart">
+    <svg width="100%" viewBox="0 0 20 18" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <path d="M10 16.5C10 16.5 1.5 11 1.5 5.5C1.5 3.02 3.52 1 6 1C7.82 1 9.41 2.05 10 3.5C10.59 2.05 12.18 1 14 1C16.48 1 18.5 3.02 18.5 5.5C18.5 11 10 16.5 10 16.5Z" fill="rgba(253,246,236,0.22)"/>
+    </svg>
+  </div>
+  <div class="heart">
+    <svg width="100%" viewBox="0 0 20 18" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <path d="M10 16.5C10 16.5 1.5 11 1.5 5.5C1.5 3.02 3.52 1 6 1C7.82 1 9.41 2.05 10 3.5C10.59 2.05 12.18 1 14 1C16.48 1 18.5 3.02 18.5 5.5C18.5 11 10 16.5 10 16.5Z" fill="rgba(201,150,59,0.35)"/>
+    </svg>
+  </div>
+</div>
+
+<!-- ============================================================
+     NAVIGATION
+     ============================================================ -->
+<nav id="main-nav" role="navigation" aria-label="Primary navigation">
+  <span class="nav-logo">Célébration</span>
+  <ul class="nav-links">
+    <li><a href="#message">Message</a></li>
+    <li><a href="#chocolate">Chocolates</a></li>
+    <li><a href="#wishes">Wishes</a></li>
+    <li><a href="#countdown-section">Countdown</a></li>
+  </ul>
+  <!-- Music control (UI only — no audio) -->
+  <button class="music-btn" id="music-btn" aria-label="Toggle music">
+    <span class="bars" aria-hidden="true">
+      <span class="bar"></span>
+      <span class="bar"></span>
+      <span class="bar"></span>
+      <span class="bar"></span>
+    </span>
+    <span id="music-label">Playing</span>
+  </button>
+</nav>
+
+<!-- ============================================================
+     SECTION 1: HERO
+     ============================================================ -->
+<section id="hero" aria-label="Hero">
+  <div class="hero-inner">
+    <p class="hero-sub">✦ A Special Day For Someone Special ✦</p>
+
+    <!-- Large glowing birthday heading -->
+    <h1 class="hero-title">
+      <span>Happy Birthday</span>
+    </h1>
+
+    <!-- Editable name placeholder — change {{NAME}} to actual name -->
+    <span class="hero-name" id="typed-name"></span>
+
+    <!-- Romantic quote -->
+    <p class="hero-quote">
+      "Every year adds another chapter to the beautiful story of you. Today, the world celebrates the day you arrived and made everything brighter."
+    </p>
+
+    <!-- CTAs -->
+    <div class="hero-cta-wrap">
+      <a href="#message" class="btn-primary">
+        Read Your Message
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 5v14M5 12l7 7 7-7"/></svg>
+      </a>
+      <a href="#wishes" class="btn-outline">See All Wishes</a>
+    </div>
+  </div>
+
+  <!-- Scroll indicator -->
+  <div class="scroll-hint" aria-hidden="true">
+    <span>Scroll</span>
+    <div class="scroll-line"></div>
+  </div>
+</section>
+
+<!-- Chocolate drip separator -->
+<div class="choc-drip" aria-hidden="true">
+  <svg viewBox="0 0 1200 80" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none">
+    <rect width="1200" height="12" fill="#2e1200"/>
+    <!-- Dripping drops -->
+    <g fill="#2e1200">
+      <ellipse cx="80"  cy="30" rx="14" ry="22"/>
+      <ellipse cx="80"  cy="14" rx="14" ry="5"/>
+      <ellipse cx="200" cy="44" rx="11" ry="30"/>
+      <ellipse cx="200" cy="12" rx="11" ry="4"/>
+      <ellipse cx="340" cy="36" rx="13" ry="26"/>
+      <ellipse cx="340" cy="13" rx="13" ry="5"/>
+      <ellipse cx="480" cy="52" rx="10" ry="36"/>
+      <ellipse cx="480" cy="12" rx="10" ry="4"/>
+      <ellipse cx="600" cy="30" rx="15" ry="22"/>
+      <ellipse cx="600" cy="14" rx="15" ry="6"/>
+      <ellipse cx="730" cy="46" rx="12" ry="32"/>
+      <ellipse cx="730" cy="12" rx="12" ry="5"/>
+      <ellipse cx="870" cy="34" rx="9"  ry="24"/>
+      <ellipse cx="870" cy="13" rx="9"  ry="4"/>
+      <ellipse cx="980" cy="50" rx="13" ry="36"/>
+      <ellipse cx="980" cy="12" rx="13" ry="5"/>
+      <ellipse cx="1100" cy="28" rx="11" ry="20"/>
+      <ellipse cx="1100" cy="13" rx="11" ry="4"/>
+    </g>
+  </svg>
+</div>
+
+<!-- ============================================================
+     SECTION 2: BIRTHDAY MESSAGE
+     ============================================================ -->
+<section id="message" aria-label="Birthday Message" style="background: linear-gradient(180deg, #2e1200 0%, #1a0a00 100%);">
+  <div class="container" style="padding-top: clamp(4rem,10vw,8rem); padding-bottom: clamp(4rem,10vw,8rem);">
+    <div class="text-center" style="text-align: center;">
+      <span class="section-label reveal">— a letter for you —</span>
+      <h2 class="section-title reveal reveal-delay-1">
+        A Message From<br><em>The Heart</em>
+      </h2>
+      <div class="gold-rule reveal reveal-delay-2"></div>
+    </div>
+
+    <div class="message-body reveal reveal-delay-2">
+      <span class="quote-mark">"</span>
+      On this golden day, the universe pauses to honour the remarkable person you are.
+      Your laughter is the finest music, your kindness the rarest of chocolates —
+      rich, warm, and impossible to forget. You have coloured so many lives with your
+      presence, and today it is our turn to colour yours with love, joy, and every
+      sweet thing this world has to offer.
+      <br><br>
+      May this birthday be the beginning of your most beautiful chapter yet. May every
+      candle you blow carry a wish that finds its way back to you, doubled. You deserve
+      the whole of everything — the softness of candlelight, the warmth of held hands,
+      and all the laughter that makes a life feel full.
+      <br><br>
+      Happy Birthday, with all the love in the world.
+      <span class="quote-mark" style="vertical-align: -1.2rem;">"</span>
+    </div>
+
+    <!-- Gold signature divider -->
+    <div style="text-align: center; margin-top: 2.5rem;" class="reveal reveal-delay-3">
+      <div class="gold-rule"></div>
+      <p style="font-family: var(--font-display); font-size: 1.4rem; font-style: italic; color: var(--gold); margin-top: 0.5rem;">
+        With endless love ♡
+      </p>
+    </div>
+  </div>
+</section>
+
+<!-- Chocolate drip inverted -->
+<div class="choc-drip" aria-hidden="true" style="transform: rotate(180deg); background: #1a0a00;">
+  <svg viewBox="0 0 1200 80" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none">
+    <rect width="1200" height="12" fill="#1a0a00"/>
+    <g fill="#1a0a00">
+      <ellipse cx="120" cy="30" rx="12" ry="20"/>
+      <ellipse cx="120" cy="14" rx="12" ry="5"/>
+      <ellipse cx="270" cy="46" rx="10" ry="32"/>
+      <ellipse cx="270" cy="12" rx="10" ry="4"/>
+      <ellipse cx="420" cy="34" rx="14" ry="24"/>
+      <ellipse cx="420" cy="13" rx="14" ry="5"/>
+      <ellipse cx="560" cy="54" rx="11" ry="40"/>
+      <ellipse cx="560" cy="12" rx="11" ry="4"/>
+      <ellipse cx="680" cy="28" rx="13" ry="18"/>
+      <ellipse cx="680" cy="14" rx="13" ry="5"/>
+      <ellipse cx="810" cy="48" rx="10" ry="34"/>
+      <ellipse cx="810" cy="12" rx="10" ry="4"/>
+      <ellipse cx="940" cy="36" rx="12" ry="26"/>
+      <ellipse cx="940" cy="13" rx="12" ry="5"/>
+      <ellipse cx="1060" cy="44" rx="9"  ry="30"/>
+      <ellipse cx="1060" cy="12" rx="9"  ry="4"/>
+    </g>
+  </svg>
+</div>
+
+<!-- ============================================================
+     SECTION 3: CHOCOLATE GALLERY
+     ============================================================ -->
+<section id="chocolate" aria-label="Chocolate Gallery">
+  <div class="container">
+    <div style="text-align: center;">
+      <span class="section-label reveal">— indulge your senses —</span>
+      <h2 class="section-title reveal reveal-delay-1">The <em>Sweetest</em><br>Celebrations</h2>
+      <div class="gold-rule reveal reveal-delay-2"></div>
+    </div>
+
+    <div class="choc-grid">
+
+      <!-- Card 1: Birthday Cake -->
+      <div class="choc-card reveal">
+        <div class="choc-illustration">
+          <div class="cake-wrap">
+            <div class="cake-flame"></div>
+            <div class="cake-candle"></div>
+            <div class="cake-tier cake-tier-1"></div>
+            <div class="cake-tier cake-tier-2"></div>
+          </div>
+        </div>
+        <h3 class="choc-card-title">The Birthday Cake</h3>
+        <p class="choc-card-body">
+          Layers of dark chocolate ganache and salted caramel cream — as rich and layered as the years that have made you who you are.
+        </p>
+      </div>
+
+      <!-- Card 2: Truffles -->
+      <div class="choc-card reveal reveal-delay-1">
+        <div class="choc-illustration">
+          <div class="truffle-wrap">
+            <div class="truffle truffle-lg"></div>
+            <div class="truffle truffle-gold"></div>
+            <div class="truffle truffle-sm"></div>
+            <div class="truffle truffle-gold" style="width:18px;height:18px;"></div>
+            <div class="truffle truffle-lg" style="width:24px;height:24px;"></div>
+            <div class="truffle truffle-sm"></div>
+          </div>
+        </div>
+        <h3 class="choc-card-title">Artisan Truffles</h3>
+        <p class="choc-card-body">
+          Hand-rolled in cocoa and dusted in gold — each one a little universe of warmth, sweetness, and the finest dark chocolate.
+        </p>
+      </div>
+
+      <!-- Card 3: Rose -->
+      <div class="choc-card reveal reveal-delay-2">
+        <div class="choc-illustration">
+          <div class="rose-wrap">🌹</div>
+        </div>
+        <h3 class="choc-card-title">Chocolate Rose</h3>
+        <p class="choc-card-body">
+          A single Belgian chocolate rose, sculpted petal by petal — because beauty deserves to be edible on a day as perfect as this one.
+        </p>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     SECTION 4: ROMANTIC WISHES
+     ============================================================ -->
+<section id="wishes" aria-label="Romantic Wishes" style="background: linear-gradient(180deg, #1a0a00 0%, #200d00 100%);">
+  <div class="container">
+    <div style="text-align: center;">
+      <span class="section-label reveal">— whispered with love —</span>
+      <h2 class="section-title reveal reveal-delay-1">Birthday <em>Wishes</em><br>For You</h2>
+      <div class="gold-rule reveal reveal-delay-2"></div>
+    </div>
+
+    <div class="wishes-grid">
+
+      <div class="wish-card reveal">
+        <div class="wish-number">01</div>
+        <h3 class="wish-title">Endless Joy</h3>
+        <p class="wish-body">May every morning arrive wrapped in golden light, and every evening settle like the softest chocolate on your tongue. Joy in every ordinary moment.</p>
+      </div>
+
+      <div class="wish-card reveal reveal-delay-1">
+        <div class="wish-number">02</div>
+        <h3 class="wish-title">Cherished Love</h3>
+        <p class="wish-body">May you be held — truly held — by those who see every part of you and love you more deeply for it. A love as rich and enduring as dark chocolate.</p>
+      </div>
+
+      <div class="wish-card reveal reveal-delay-2">
+        <div class="wish-number">03</div>
+        <h3 class="wish-title">Bold Adventures</h3>
+        <p class="wish-body">May this year carry you to places that widen your eyes and fill your lungs. New chapters, new tastes, new dawns that belong entirely to you.</p>
+      </div>
+
+      <div class="wish-card reveal reveal-delay-3">
+        <div class="wish-number">04</div>
+        <h3 class="wish-title">Inner Peace</h3>
+        <p class="wish-body">In the quiet between the celebrations, may you feel utterly at home in yourself — peaceful, whole, and deeply aware of how extraordinary you are.</p>
+      </div>
+
+      <div class="wish-card reveal reveal-delay-1">
+        <div class="wish-number">05</div>
+        <h3 class="wish-title">Sweet Surprises</h3>
+        <p class="wish-body">May this year be full of beautiful interruptions — surprise flowers, late-night laughter, unexpected kindness, and moments that become your finest memories.</p>
+      </div>
+
+      <div class="wish-card reveal reveal-delay-2">
+        <div class="wish-number">06</div>
+        <h3 class="wish-title">Timeless Grace</h3>
+        <p class="wish-body">May you age like a fine chocolate — deepening in flavour, more complex and more beautiful with every year that passes. Timeless. Irreplaceable.</p>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     SECTION 5: COUNTDOWN
+     ============================================================ -->
+<section id="countdown-section" aria-label="Birthday countdown">
+  <div class="container">
+    <div style="text-align: center;">
+      <span class="section-label reveal">— your special day —</span>
+      <h2 class="section-title reveal reveal-delay-1">The <em>Celebration</em><br>Is Now</h2>
+      <div class="gold-rule reveal reveal-delay-2"></div>
+      <p class="reveal reveal-delay-2" style="font-size: 1rem; color: rgba(253,246,236,0.5); font-style: italic; margin-bottom: 1rem;">
+        Time since the world became better with you in it
+      </p>
+    </div>
+
+    <div class="countdown-wrap reveal reveal-delay-2">
+      <div class="countdown-item">
+        <span class="countdown-num" id="cd-years">--</span>
+        <span class="countdown-label">Years</span>
+      </div>
+      <span class="countdown-sep">·</span>
+      <div class="countdown-item">
+        <span class="countdown-num" id="cd-months">--</span>
+        <span class="countdown-label">Months</span>
+      </div>
+      <span class="countdown-sep">·</span>
+      <div class="countdown-item">
+        <span class="countdown-num" id="cd-days">--</span>
+        <span class="countdown-label">Days</span>
+      </div>
+      <span class="countdown-sep">·</span>
+      <div class="countdown-item">
+        <span class="countdown-num" id="cd-hours">--</span>
+        <span class="countdown-label">Hours</span>
+      </div>
+      <span class="countdown-sep">·</span>
+      <div class="countdown-item">
+        <span class="countdown-num" id="cd-mins">--</span>
+        <span class="countdown-label">Minutes</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     FOOTER
+     ============================================================ -->
+<footer aria-label="Footer">
+  <div class="container">
+    <div class="footer-logo">Célébration</div>
+    <p class="footer-tagline">"Every birthday is a new beginning wrapped in gold."</p>
+    <div class="footer-divider"></div>
+    <p class="footer-credit">Made with love Shona A Luxurious Birthday Experience</p>
+  </div>
+</footer>
+
+<!-- ============================================================
+     JAVASCRIPT
+     ============================================================ -->
+<script>
+/* ============================================================
+   CONFIG — edit these values to customise
+   ============================================================ */
+const CONFIG = {
+  name: 'Naa Chitti Shonaaa',               // change to real name
+  birthYear: 2001,                // change to birth year
+  birthMonth: 6,                  // 1-12
+  birthDay: 5,                    // day of month
+  sparkleCount: 55,               // number of sparkles
+  sparkleMaxSize: 3,              // max sparkle radius px
+};
+
+/* ============================================================
+   TYPING ANIMATION for hero name
+   ============================================================ */
+(function initTyping() {
+  const el = document.getElementById('typed-name');
+  const name = CONFIG.name;
+  let i = 0;
+  let typed = '';
+  
+  function type() {
+    if (i < name.length) {
+      typed += name[i++];
+      el.textContent = typed;
+      setTimeout(type, 90 + Math.random() * 60);
+    }
+  }
+  // start after entrance animations
+  setTimeout(type, 1600);
+})();
+
+/* ============================================================
+   SPARKLE / PARTICLE SYSTEM
+   ============================================================ */
+(function initSparkles() {
+  const canvas = document.getElementById('sparkle-canvas');
+  const ctx = canvas.getContext('2d');
+  
+  function resize() {
+    canvas.width  = window.innerWidth;
+    canvas.height = window.innerHeight;
+  }
+  resize();
+  window.addEventListener('resize', resize, { passive: true });
+  
+  const particles = [];
+  const colors = [
+    'rgba(201,150,59,',
+    'rgba(232,200,122,',
+    'rgba(253,246,236,',
+    'rgba(201,112,120,',
+  ];
+  
+  for (let i = 0; i < CONFIG.sparkleCount; i++) {
+    particles.push({
+      x:    Math.random() * window.innerWidth,
+      y:    Math.random() * window.innerHeight,
+      r:    Math.random() * CONFIG.sparkleMaxSize + 0.5,
+      dx:   (Math.random() - 0.5) * 0.3,
+      dy:   -Math.random() * 0.4 - 0.1,
+      alpha: Math.random(),
+      dAlpha: (Math.random() - 0.5) * 0.008,
+      color: colors[Math.floor(Math.random() * colors.length)],
+      twinkleSpeed: Math.random() * 0.02 + 0.005,
+    });
+  }
+  
+  let frame = 0;
+  function draw() {
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    frame++;
+    
+    particles.forEach(p => {
+      // Twinkle
+      p.alpha += p.dAlpha;
+      if (p.alpha > 0.85 || p.alpha < 0.05) p.dAlpha *= -1;
+      
+      // Drift
+      p.x += p.dx;
+      p.y += p.dy;
+      
+      // Wrap
+      if (p.x < -10) p.x = canvas.width + 10;
+      if (p.x > canvas.width + 10) p.x = -10;
+      if (p.y < -10) { p.y = canvas.height + 10; p.x = Math.random() * canvas.width; }
+      
+      // Draw star sparkle
+      const a = Math.max(0, Math.min(1, p.alpha));
+      ctx.save();
+      ctx.translate(p.x, p.y);
+      
+      // 4-point star
+      ctx.beginPath();
+      const s = p.r;
+      ctx.moveTo(0, -s * 2.5);
+      ctx.lineTo(s * 0.4, -s * 0.4);
+      ctx.lineTo(s * 2.5, 0);
+      ctx.lineTo(s * 0.4, s * 0.4);
+      ctx.lineTo(0, s * 2.5);
+      ctx.lineTo(-s * 0.4, s * 0.4);
+      ctx.lineTo(-s * 2.5, 0);
+      ctx.lineTo(-s * 0.4, -s * 0.4);
+      ctx.closePath();
+      ctx.fillStyle = p.color + a + ')';
+      ctx.fill();
+      ctx.restore();
+    });
+    
+    requestAnimationFrame(draw);
+  }
+  draw();
+})();
+
+/* ============================================================
+   SCROLL-BASED REVEAL (IntersectionObserver)
+   ============================================================ */
+(function initReveal() {
+  const els = document.querySelectorAll('.reveal');
+  const obs = new IntersectionObserver(
+    (entries) => entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); }),
+    { threshold: 0.12 }
+  );
+  els.forEach(el => obs.observe(el));
+})();
+
+/* ============================================================
+   NAVBAR SCROLL EFFECT
+   ============================================================ */
+(function initNav() {
+  const nav = document.getElementById('main-nav');
+  window.addEventListener('scroll', () => {
+    nav.classList.toggle('scrolled', window.scrollY > 60);
+  }, { passive: true });
+})();
+
+/* ============================================================
+   MUSIC BUTTON TOGGLE (UI only)
+   ============================================================ */
+(function initMusic() {
+  const btn = document.getElementById('music-btn');
+  const label = document.getElementById('music-label');
+  let playing = true;
+  
+  btn.addEventListener('click', () => {
+    playing = !playing;
+    btn.classList.toggle('paused', !playing);
+    label.textContent = playing ? 'Playing' : 'Paused';
+  });
+})();
+
+/* ============================================================
+   COUNTDOWN — time alive since birth date
+   CONFIG.birthYear / birthMonth / birthDay
+   ============================================================ */
+(function initCountdown() {
+  function update() {
+    const now   = new Date();
+    const birth = new Date(CONFIG.birthYear, CONFIG.birthMonth - 1, CONFIG.birthDay);
+    
+    let years  = now.getFullYear() - birth.getFullYear();
+    let months = now.getMonth()    - birth.getMonth();
+    let days   = now.getDate()     - birth.getDate();
+    let hours  = now.getHours();
+    let mins   = now.getMinutes();
+    
+    if (days < 0) { months--; }
+    if (months < 0) { years--; months += 12; }
+    
+    // Total days since birth for days display
+    const msPerDay = 86400000;
+    const totalDays = Math.floor((now - birth) / msPerDay);
+    
+    document.getElementById('cd-years').textContent  = String(years).padStart(2,'0');
+    document.getElementById('cd-months').textContent = String(Math.abs(months)).padStart(2,'0');
+    document.getElementById('cd-days').textContent   = String(now.getDate()).padStart(2,'0');
+    document.getElementById('cd-hours').textContent  = String(hours).padStart(2,'0');
+    document.getElementById('cd-mins').textContent   = String(mins).padStart(2,'0');
+  }
+  
+  update();
+  setInterval(update, 60000);
+})();
+</script>
+
+</body>
+</html>
